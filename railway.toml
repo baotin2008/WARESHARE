@@ -1,0 +1,14 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile.railway"
+
+[deploy]
+preDeployCommand = ["python -m railway_deploy.release"]
+requiredMountPath = "/private_media"
+healthcheckPath = "/health/"
+healthcheckTimeout = 180
+numReplicas = 1
+sleepApplication = false
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+drainingSeconds = 30
