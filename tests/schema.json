@@ -1,0 +1,3016 @@
+{
+ "user_account": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "email": [
+   "VARCHAR(254)",
+   false,
+   null,
+   true
+  ],
+  "password": [
+   "VARCHAR(128)",
+   false,
+   null,
+   false
+  ],
+  "full_name": [
+   "VARCHAR(200)",
+   false,
+   null,
+   false
+  ],
+  "is_active": [
+   "BOOLEAN",
+   false,
+   null,
+   false
+  ],
+  "is_staff": [
+   "BOOLEAN",
+   false,
+   null,
+   false
+  ],
+  "is_superuser": [
+   "BOOLEAN",
+   false,
+   null,
+   false
+  ],
+  "last_login": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "date_joined": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ]
+ },
+ "organization": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "enterprise_code": [
+   "VARCHAR(50)",
+   false,
+   null,
+   true
+  ],
+  "legal_name": [
+   "VARCHAR(250)",
+   false,
+   null,
+   false
+  ],
+  "address": [
+   "TEXT",
+   false,
+   null,
+   false
+  ],
+  "representative_name": [
+   "VARCHAR(200)",
+   false,
+   null,
+   false
+  ],
+  "contact_email": [
+   "VARCHAR(254)",
+   true,
+   null,
+   false
+  ],
+  "contact_phone": [
+   "VARCHAR(30)",
+   true,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(32)",
+   false,
+   null,
+   false
+  ],
+  "created_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ]
+ },
+ "organization_role": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "organization_id": [
+   "BIGINT",
+   false,
+   "organization",
+   false
+  ],
+  "role": [
+   "VARCHAR(12)",
+   false,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ]
+ },
+ "membership": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "organization_id": [
+   "BIGINT",
+   false,
+   "organization",
+   false
+  ],
+  "user_id": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "created_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ]
+ },
+ "role": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "code": [
+   "VARCHAR(40)",
+   false,
+   null,
+   true
+  ],
+  "scope": [
+   "VARCHAR(15)",
+   false,
+   null,
+   false
+  ],
+  "description": [
+   "TEXT",
+   false,
+   null,
+   false
+  ]
+ },
+ "membership_role": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "membership_id": [
+   "BIGINT",
+   false,
+   "membership",
+   false
+  ],
+  "role_id": [
+   "BIGINT",
+   false,
+   "role",
+   false
+  ]
+ },
+ "platform_role": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "user_id": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "role_id": [
+   "BIGINT",
+   false,
+   "role",
+   false
+  ]
+ },
+ "permission": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "code": [
+   "VARCHAR(60)",
+   false,
+   null,
+   true
+  ],
+  "description": [
+   "TEXT",
+   false,
+   null,
+   false
+  ]
+ },
+ "role_permission": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "role_id": [
+   "BIGINT",
+   false,
+   "role",
+   false
+  ],
+  "permission_id": [
+   "BIGINT",
+   false,
+   "permission",
+   false
+  ]
+ },
+ "login_attempt": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "account_key_hash": [
+   "VARCHAR(64)",
+   false,
+   null,
+   false
+  ],
+  "attempted_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "succeeded": [
+   "BOOLEAN",
+   false,
+   null,
+   false
+  ]
+ },
+ "organization_document": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "organization_id": [
+   "BIGINT",
+   false,
+   "organization",
+   false
+  ],
+  "file_id": [
+   "BIGINT",
+   false,
+   "file_asset",
+   false
+  ],
+  "document_type": [
+   "VARCHAR(40)",
+   false,
+   null,
+   false
+  ],
+  "valid_until": [
+   "DATE",
+   true,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "reviewed_by": [
+   "BIGINT",
+   true,
+   "user_account",
+   false
+  ],
+  "reviewed_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "review_reason": [
+   "TEXT",
+   true,
+   null,
+   false
+  ]
+ },
+ "warehouse": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "organization_id": [
+   "BIGINT",
+   false,
+   "organization",
+   false
+  ],
+  "name": [
+   "VARCHAR(200)",
+   false,
+   null,
+   false
+  ],
+  "address": [
+   "TEXT",
+   false,
+   null,
+   false
+  ],
+  "region_code": [
+   "VARCHAR(50)",
+   false,
+   null,
+   false
+  ],
+  "latitude": [
+   "NUMERIC(9,6)",
+   false,
+   null,
+   false
+  ],
+  "longitude": [
+   "NUMERIC(9,6)",
+   false,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ]
+ },
+ "warehouse_document": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "warehouse_id": [
+   "BIGINT",
+   false,
+   "warehouse",
+   false
+  ],
+  "file_id": [
+   "BIGINT",
+   false,
+   "file_asset",
+   false
+  ],
+  "document_type": [
+   "VARCHAR(40)",
+   false,
+   null,
+   false
+  ],
+  "valid_from": [
+   "DATE",
+   true,
+   null,
+   false
+  ],
+  "valid_until": [
+   "DATE",
+   true,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "reviewed_by": [
+   "BIGINT",
+   true,
+   "user_account",
+   false
+  ],
+  "reviewed_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "review_reason": [
+   "TEXT",
+   true,
+   null,
+   false
+  ]
+ },
+ "space_listing": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "warehouse_id": [
+   "BIGINT",
+   false,
+   "warehouse",
+   false
+  ],
+  "zone_code": [
+   "VARCHAR(60)",
+   false,
+   null,
+   false
+  ],
+  "zone_description": [
+   "TEXT",
+   false,
+   null,
+   false
+  ],
+  "capacity_m2": [
+   "NUMERIC(12,2)",
+   false,
+   null,
+   false
+  ],
+  "available_from": [
+   "DATE",
+   false,
+   null,
+   false
+  ],
+  "available_to": [
+   "DATE",
+   false,
+   null,
+   false
+  ],
+  "min_days": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "max_days": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "daily_rate": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "deposit_override": [
+   "BIGINT",
+   true,
+   null,
+   false
+  ],
+  "temp_min": [
+   "NUMERIC(5,2)",
+   true,
+   null,
+   false
+  ],
+  "temp_max": [
+   "NUMERIC(5,2)",
+   true,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(32)",
+   false,
+   null,
+   false
+  ],
+  "reviewed_by": [
+   "BIGINT",
+   true,
+   "user_account",
+   false
+  ],
+  "reviewed_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "review_reason": [
+   "TEXT",
+   true,
+   null,
+   false
+  ]
+ },
+ "listing_cargo_policy": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "listing_id": [
+   "BIGINT",
+   false,
+   "space_listing",
+   false
+  ],
+  "cargo_group_id": [
+   "BIGINT",
+   false,
+   "cargo_group",
+   false
+  ],
+  "policy": [
+   "VARCHAR(12)",
+   false,
+   null,
+   false
+  ]
+ },
+ "service_catalog": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "code": [
+   "VARCHAR(40)",
+   false,
+   null,
+   true
+  ],
+  "name": [
+   "VARCHAR(100)",
+   false,
+   null,
+   false
+  ],
+  "active": [
+   "BOOLEAN",
+   false,
+   null,
+   false
+  ]
+ },
+ "listing_service": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "listing_id": [
+   "BIGINT",
+   false,
+   "space_listing",
+   false
+  ],
+  "service_id": [
+   "BIGINT",
+   false,
+   "service_catalog",
+   false
+  ]
+ },
+ "cargo_group": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "code": [
+   "VARCHAR(2)",
+   false,
+   null,
+   true
+  ],
+  "name": [
+   "VARCHAR(150)",
+   false,
+   null,
+   false
+  ],
+  "description": [
+   "TEXT",
+   false,
+   null,
+   false
+  ]
+ },
+ "compatibility_version": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "version_no": [
+   "INTEGER",
+   false,
+   null,
+   true
+  ],
+  "effective_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   true
+  ],
+  "published_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "created_by": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ]
+ },
+ "compatibility_rule": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "version_id": [
+   "BIGINT",
+   false,
+   "compatibility_version",
+   false
+  ],
+  "group_a_id": [
+   "BIGINT",
+   false,
+   "cargo_group",
+   false
+  ],
+  "group_b_id": [
+   "BIGINT",
+   false,
+   "cargo_group",
+   false
+  ],
+  "compatible": [
+   "BOOLEAN",
+   false,
+   null,
+   false
+  ]
+ },
+ "parameter_version": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "version_no": [
+   "INTEGER",
+   false,
+   null,
+   true
+  ],
+  "effective_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   true
+  ],
+  "published_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "created_by": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "response_hours": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "hold_hours": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "qr_hours": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "claim_hours": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "overdue_days": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "photo_min": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "commission_pct": [
+   "NUMERIC(5,2)",
+   false,
+   null,
+   false
+  ],
+  "cancel_days_1": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "cancel_days_2": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "cancel_pct_1": [
+   "NUMERIC(5,2)",
+   false,
+   null,
+   false
+  ],
+  "cancel_pct_2": [
+   "NUMERIC(5,2)",
+   false,
+   null,
+   false
+  ],
+  "cancel_pct_3": [
+   "NUMERIC(5,2)",
+   false,
+   null,
+   false
+  ],
+  "review_min": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "dispute_hours": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "period_days": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "retention_days": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "notification_max_attempts": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ]
+ },
+ "ranking_profile": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "parameter_version_id": [
+   "BIGINT",
+   false,
+   "parameter_version",
+   false
+  ],
+  "code": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "price_weight": [
+   "NUMERIC(5,2)",
+   false,
+   null,
+   false
+  ],
+  "distance_weight": [
+   "NUMERIC(5,2)",
+   false,
+   null,
+   false
+  ],
+  "fit_weight": [
+   "NUMERIC(5,2)",
+   false,
+   null,
+   false
+  ],
+  "service_weight": [
+   "NUMERIC(5,2)",
+   false,
+   null,
+   false
+  ],
+  "reputation_weight": [
+   "NUMERIC(5,2)",
+   false,
+   null,
+   false
+  ]
+ },
+ "contract_template": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "version_no": [
+   "INTEGER",
+   false,
+   null,
+   true
+  ],
+  "effective_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   true
+  ],
+  "body": [
+   "TEXT",
+   false,
+   null,
+   false
+  ],
+  "published_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "created_by": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ]
+ },
+ "booking": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "listing_id": [
+   "BIGINT",
+   false,
+   "space_listing",
+   false
+  ],
+  "renter_org_id": [
+   "BIGINT",
+   false,
+   "organization",
+   false
+  ],
+  "requested_by": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "parameter_version_id": [
+   "BIGINT",
+   true,
+   "parameter_version",
+   false
+  ],
+  "start_date": [
+   "DATE",
+   false,
+   null,
+   false
+  ],
+  "original_end_date": [
+   "DATE",
+   false,
+   null,
+   false
+  ],
+  "end_date": [
+   "DATE",
+   false,
+   null,
+   false
+  ],
+  "area_m2": [
+   "NUMERIC(12,2)",
+   false,
+   null,
+   false
+  ],
+  "accepted_daily_rate": [
+   "BIGINT",
+   true,
+   null,
+   false
+  ],
+  "accepted_deposit": [
+   "BIGINT",
+   true,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(32)",
+   false,
+   null,
+   false
+  ],
+  "requested_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "response_deadline": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "accepted_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "hold_deadline": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "confirmed_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "checked_out_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "claim_deadline": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "updated_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ]
+ },
+ "cargo_declaration_line": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "booking_id": [
+   "BIGINT",
+   false,
+   "booking",
+   false
+  ],
+  "cargo_group_id": [
+   "BIGINT",
+   false,
+   "cargo_group",
+   false
+  ],
+  "line_no": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "description": [
+   "TEXT",
+   false,
+   null,
+   false
+  ],
+  "hs_code": [
+   "VARCHAR(20)",
+   true,
+   null,
+   false
+  ],
+  "packaging": [
+   "VARCHAR(100)",
+   false,
+   null,
+   false
+  ],
+  "quantity": [
+   "NUMERIC(14,3)",
+   false,
+   null,
+   false
+  ],
+  "unit": [
+   "VARCHAR(30)",
+   false,
+   null,
+   false
+  ],
+  "weight_kg": [
+   "NUMERIC(14,3)",
+   false,
+   null,
+   false
+  ],
+  "declared_value": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "excluded_confirmed": [
+   "BOOLEAN",
+   false,
+   null,
+   false
+  ],
+  "temp_min": [
+   "NUMERIC(5,2)",
+   true,
+   null,
+   false
+  ],
+  "temp_max": [
+   "NUMERIC(5,2)",
+   true,
+   null,
+   false
+  ]
+ },
+ "match_check_result": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "booking_id": [
+   "BIGINT",
+   false,
+   "booking",
+   false
+  ],
+  "compatibility_version_id": [
+   "BIGINT",
+   false,
+   "compatibility_version",
+   false
+  ],
+  "ranking_profile_id": [
+   "BIGINT",
+   true,
+   "ranking_profile",
+   false
+  ],
+  "amendment_id": [
+   "BIGINT",
+   true,
+   "amendment",
+   false
+  ],
+  "stage": [
+   "VARCHAR(15)",
+   false,
+   null,
+   false
+  ],
+  "checked_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "passed": [
+   "BOOLEAN",
+   false,
+   null,
+   false
+  ],
+  "input_snapshot": [
+   "JSONB",
+   false,
+   null,
+   false
+  ],
+  "filter_results": [
+   "JSONB",
+   false,
+   null,
+   false
+  ],
+  "ranking_snapshot": [
+   "JSONB",
+   true,
+   null,
+   false
+  ]
+ },
+ "capacity_reservation": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "booking_id": [
+   "BIGINT",
+   false,
+   "booking",
+   false
+  ],
+  "amendment_id": [
+   "BIGINT",
+   true,
+   "amendment",
+   true
+  ],
+  "start_date": [
+   "DATE",
+   false,
+   null,
+   false
+  ],
+  "end_date": [
+   "DATE",
+   false,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "hold_until": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "released_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ]
+ },
+ "booking_change": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "booking_id": [
+   "BIGINT",
+   false,
+   "booking",
+   false
+  ],
+  "requested_by": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "change_type": [
+   "VARCHAR(15)",
+   false,
+   null,
+   false
+  ],
+  "reason": [
+   "TEXT",
+   false,
+   null,
+   false
+  ],
+  "evidence_file_id": [
+   "BIGINT",
+   true,
+   "file_asset",
+   false
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "requested_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "decided_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ]
+ },
+ "booking_change_consent": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "change_id": [
+   "BIGINT",
+   false,
+   "booking_change",
+   false
+  ],
+  "party": [
+   "VARCHAR(10)",
+   false,
+   null,
+   false
+  ],
+  "actor_id": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "decision": [
+   "VARCHAR(12)",
+   false,
+   null,
+   false
+  ],
+  "decided_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ]
+ },
+ "contract": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "booking_id": [
+   "BIGINT",
+   false,
+   "booking",
+   true
+  ],
+  "status": [
+   "VARCHAR(32)",
+   false,
+   null,
+   false
+  ],
+  "created_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "activated_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "ended_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ]
+ },
+ "amendment": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "contract_id": [
+   "BIGINT",
+   false,
+   "contract",
+   false
+  ],
+  "requested_by": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "proposed_end": [
+   "DATE",
+   false,
+   null,
+   false
+  ],
+  "old_end": [
+   "DATE",
+   false,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(32)",
+   false,
+   null,
+   false
+  ],
+  "requested_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "accepted_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "hold_deadline": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "executed_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ]
+ },
+ "amendment_consent": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "amendment_id": [
+   "BIGINT",
+   false,
+   "amendment",
+   false
+  ],
+  "party": [
+   "VARCHAR(10)",
+   false,
+   null,
+   false
+  ],
+  "actor_id": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "decision": [
+   "VARCHAR(12)",
+   false,
+   null,
+   false
+  ],
+  "decided_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ]
+ },
+ "agreement_document": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "contract_id": [
+   "BIGINT",
+   false,
+   "contract",
+   false
+  ],
+  "amendment_id": [
+   "BIGINT",
+   true,
+   "amendment",
+   true
+  ],
+  "template_id": [
+   "BIGINT",
+   false,
+   "contract_template",
+   false
+  ],
+  "draft_file_id": [
+   "BIGINT",
+   true,
+   "file_asset",
+   false
+  ],
+  "signed_file_id": [
+   "BIGINT",
+   true,
+   "file_asset",
+   false
+  ],
+  "provider_ref": [
+   "VARCHAR(100)",
+   true,
+   null,
+   false
+  ],
+  "created_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ]
+ },
+ "signature_event": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "document_id": [
+   "BIGINT",
+   false,
+   "agreement_document",
+   false
+  ],
+  "signer_id": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "party": [
+   "VARCHAR(10)",
+   false,
+   null,
+   false
+  ],
+  "request_key": [
+   "VARCHAR(100)",
+   false,
+   null,
+   true
+  ],
+  "provider_event_ref": [
+   "VARCHAR(100)",
+   true,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "occurred_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ]
+ },
+ "insurance_reference": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "contract_id": [
+   "BIGINT",
+   false,
+   "contract",
+   false
+  ],
+  "submitted_by": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "certificate_no": [
+   "VARCHAR(100)",
+   false,
+   null,
+   false
+  ],
+  "insured_value": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "valid_from": [
+   "DATE",
+   false,
+   null,
+   false
+  ],
+  "valid_to": [
+   "DATE",
+   false,
+   null,
+   false
+  ],
+  "file_id": [
+   "BIGINT",
+   true,
+   "file_asset",
+   false
+  ]
+ },
+ "payment_schedule_item": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "booking_id": [
+   "BIGINT",
+   false,
+   "booking",
+   false
+  ],
+  "amendment_id": [
+   "BIGINT",
+   true,
+   "amendment",
+   false
+  ],
+  "kind": [
+   "VARCHAR(10)",
+   false,
+   null,
+   false
+  ],
+  "sequence_no": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "period_start": [
+   "DATE",
+   true,
+   null,
+   false
+  ],
+  "period_end": [
+   "DATE",
+   true,
+   null,
+   false
+  ],
+  "due_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "amount": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(32)",
+   false,
+   null,
+   false
+  ]
+ },
+ "financial_obligation": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "schedule_item_id": [
+   "BIGINT",
+   false,
+   "payment_schedule_item",
+   false
+  ],
+  "dispute_hold_id": [
+   "BIGINT",
+   true,
+   "dispute_hold",
+   false
+  ],
+  "business_key": [
+   "VARCHAR(120)",
+   false,
+   null,
+   true
+  ],
+  "kind": [
+   "VARCHAR(24)",
+   false,
+   null,
+   false
+  ],
+  "amount": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "created_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ]
+ },
+ "payment_transaction": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "obligation_id": [
+   "BIGINT",
+   false,
+   "financial_obligation",
+   false
+  ],
+  "attempt_no": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "request_key": [
+   "VARCHAR(120)",
+   false,
+   null,
+   true
+  ],
+  "psp_ref": [
+   "VARCHAR(120)",
+   true,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "created_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "sent_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "resolved_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "actual_amount": [
+   "BIGINT",
+   true,
+   null,
+   false
+  ],
+  "failure_reason": [
+   "TEXT",
+   true,
+   null,
+   false
+  ]
+ },
+ "reconciliation_record": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "transaction_id": [
+   "BIGINT",
+   false,
+   "payment_transaction",
+   false
+  ],
+  "finance_user_id": [
+   "BIGINT",
+   true,
+   "user_account",
+   false
+  ],
+  "observed_amount": [
+   "BIGINT",
+   true,
+   null,
+   false
+  ],
+  "observed_status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "result": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "checked_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "note": [
+   "TEXT",
+   true,
+   null,
+   false
+  ]
+ },
+ "commission_record": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "schedule_item_id": [
+   "BIGINT",
+   false,
+   "payment_schedule_item",
+   true
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "created_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ]
+ },
+ "commission_revision": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "commission_id": [
+   "BIGINT",
+   false,
+   "commission_record",
+   false
+  ],
+  "revision_no": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "net_rent": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "fee": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "host_net": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "created_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "settled_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ]
+ },
+ "commission_obligation": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "revision_id": [
+   "BIGINT",
+   false,
+   "commission_revision",
+   false
+  ],
+  "obligation_id": [
+   "BIGINT",
+   false,
+   "financial_obligation",
+   true
+  ]
+ },
+ "handover_session": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "booking_id": [
+   "BIGINT",
+   false,
+   "booking",
+   false
+  ],
+  "kind": [
+   "VARCHAR(10)",
+   false,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(32)",
+   true,
+   null,
+   false
+  ],
+  "proposed_start": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "proposed_end": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "proposed_by": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "schedule_confirmed_by": [
+   "BIGINT",
+   true,
+   "user_account",
+   false
+  ],
+  "schedule_confirmed_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "opened_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "opened_by": [
+   "BIGINT",
+   true,
+   "user_account",
+   false
+  ],
+  "device_label": [
+   "VARCHAR(100)",
+   true,
+   null,
+   false
+  ],
+  "renter_present_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "completed_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ]
+ },
+ "handover_token": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "session_id": [
+   "BIGINT",
+   false,
+   "handover_session",
+   false
+  ],
+  "token_hash": [
+   "VARCHAR(64)",
+   false,
+   null,
+   true
+  ],
+  "issued_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "expires_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "consumed_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "revoked_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ]
+ },
+ "handover_revision": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "session_id": [
+   "BIGINT",
+   false,
+   "handover_session",
+   false
+  ],
+  "revision_no": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "checklist": [
+   "JSONB",
+   false,
+   null,
+   false
+  ],
+  "notes": [
+   "TEXT",
+   true,
+   null,
+   false
+  ],
+  "created_by": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "created_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "submitted_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ]
+ },
+ "handover_line": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "revision_id": [
+   "BIGINT",
+   false,
+   "handover_revision",
+   false
+  ],
+  "cargo_line_id": [
+   "BIGINT",
+   false,
+   "cargo_declaration_line",
+   false
+  ],
+  "quantity": [
+   "NUMERIC(14,3)",
+   false,
+   null,
+   false
+  ],
+  "weight_kg": [
+   "NUMERIC(14,3)",
+   false,
+   null,
+   false
+  ],
+  "condition_note": [
+   "TEXT",
+   true,
+   null,
+   false
+  ]
+ },
+ "handover_evidence": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "revision_id": [
+   "BIGINT",
+   false,
+   "handover_revision",
+   false
+  ],
+  "file_id": [
+   "BIGINT",
+   false,
+   "file_asset",
+   false
+  ]
+ },
+ "handover_confirmation": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "revision_id": [
+   "BIGINT",
+   false,
+   "handover_revision",
+   false
+  ],
+  "party": [
+   "VARCHAR(10)",
+   false,
+   null,
+   false
+  ],
+  "confirmed_by": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "decision": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "reservation_note": [
+   "TEXT",
+   true,
+   null,
+   false
+  ],
+  "decided_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ]
+ },
+ "incident": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "booking_id": [
+   "BIGINT",
+   false,
+   "booking",
+   false
+  ],
+  "reported_by": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "category": [
+   "VARCHAR(40)",
+   false,
+   null,
+   false
+  ],
+  "description": [
+   "TEXT",
+   false,
+   null,
+   false
+  ],
+  "occurred_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "reported_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "outside_claim": [
+   "BOOLEAN",
+   false,
+   null,
+   false
+  ],
+  "resolution_note": [
+   "TEXT",
+   true,
+   null,
+   false
+  ]
+ },
+ "incident_evidence": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "incident_id": [
+   "BIGINT",
+   false,
+   "incident",
+   false
+  ],
+  "file_id": [
+   "BIGINT",
+   false,
+   "file_asset",
+   false
+  ]
+ },
+ "dispute_case": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "booking_id": [
+   "BIGINT",
+   false,
+   "booking",
+   false
+  ],
+  "incident_id": [
+   "BIGINT",
+   true,
+   "incident",
+   false
+  ],
+  "handover_session_id": [
+   "BIGINT",
+   true,
+   "handover_session",
+   false
+  ],
+  "opened_by": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "support_user_id": [
+   "BIGINT",
+   true,
+   "user_account",
+   false
+  ],
+  "claim_amount": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "reason": [
+   "TEXT",
+   false,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(32)",
+   false,
+   null,
+   false
+  ],
+  "opened_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "response_deadline": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "closed_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ]
+ },
+ "dispute_block": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "dispute_id": [
+   "BIGINT",
+   false,
+   "dispute_case",
+   false
+  ],
+  "schedule_item_id": [
+   "BIGINT",
+   false,
+   "payment_schedule_item",
+   false
+  ],
+  "created_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "cleared_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ]
+ },
+ "dispute_message": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "dispute_id": [
+   "BIGINT",
+   false,
+   "dispute_case",
+   false
+  ],
+  "author_id": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "body": [
+   "TEXT",
+   false,
+   null,
+   false
+  ],
+  "created_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ]
+ },
+ "dispute_evidence": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "dispute_id": [
+   "BIGINT",
+   false,
+   "dispute_case",
+   false
+  ],
+  "file_id": [
+   "BIGINT",
+   false,
+   "file_asset",
+   false
+  ]
+ },
+ "mediation_result": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "dispute_id": [
+   "BIGINT",
+   false,
+   "dispute_case",
+   false
+  ],
+  "proposed_by": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "proposed_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "basis": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "allocation_host": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "allocation_renter": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "note": [
+   "TEXT",
+   false,
+   null,
+   false
+  ],
+  "decision_file_id": [
+   "BIGINT",
+   true,
+   "file_asset",
+   false
+  ]
+ },
+ "mediation_consent": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "result_id": [
+   "BIGINT",
+   false,
+   "mediation_result",
+   false
+  ],
+  "party": [
+   "VARCHAR(10)",
+   false,
+   null,
+   false
+  ],
+  "actor_id": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "accepted": [
+   "BOOLEAN",
+   false,
+   null,
+   false
+  ],
+  "decided_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ]
+ },
+ "dispute_hold": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "dispute_id": [
+   "BIGINT",
+   false,
+   "dispute_case",
+   false
+  ],
+  "deposit_item_id": [
+   "BIGINT",
+   false,
+   "payment_schedule_item",
+   false
+  ],
+  "amount": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "created_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ]
+ },
+ "hold_operation": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "hold_id": [
+   "BIGINT",
+   false,
+   "dispute_hold",
+   false
+  ],
+  "operation_key": [
+   "VARCHAR(120)",
+   false,
+   null,
+   true
+  ],
+  "kind": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "amount": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "psp_ref": [
+   "VARCHAR(120)",
+   true,
+   null,
+   false
+  ],
+  "created_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "resolved_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "result_id": [
+   "BIGINT",
+   true,
+   "mediation_result",
+   false
+  ]
+ },
+ "review": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "booking_id": [
+   "BIGINT",
+   false,
+   "booking",
+   false
+  ],
+  "author_org_id": [
+   "BIGINT",
+   false,
+   "organization",
+   false
+  ],
+  "author_id": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "score": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "comment": [
+   "TEXT",
+   false,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "created_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "moderated_by": [
+   "BIGINT",
+   true,
+   "user_account",
+   false
+  ],
+  "moderation_reason": [
+   "TEXT",
+   true,
+   null,
+   false
+  ]
+ },
+ "notification": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "event_id": [
+   "BIGINT",
+   false,
+   "business_event",
+   false
+  ],
+  "recipient_id": [
+   "BIGINT",
+   false,
+   "user_account",
+   false
+  ],
+  "title": [
+   "VARCHAR(200)",
+   false,
+   null,
+   false
+  ],
+  "body": [
+   "TEXT",
+   false,
+   null,
+   false
+  ],
+  "created_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "read_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ]
+ },
+ "delivery_attempt": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "notification_id": [
+   "BIGINT",
+   false,
+   "notification",
+   false
+  ],
+  "channel": [
+   "VARCHAR(10)",
+   false,
+   null,
+   false
+  ],
+  "attempt_no": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ],
+  "request_key": [
+   "VARCHAR(120)",
+   false,
+   null,
+   true
+  ],
+  "gateway_ref": [
+   "VARCHAR(120)",
+   true,
+   null,
+   false
+  ],
+  "status": [
+   "VARCHAR(20)",
+   false,
+   null,
+   false
+  ],
+  "attempted_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "error": [
+   "TEXT",
+   true,
+   null,
+   false
+  ]
+ },
+ "file_asset": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "storage_key": [
+   "VARCHAR(255)",
+   false,
+   null,
+   true
+  ],
+  "sha256": [
+   "VARCHAR(64)",
+   false,
+   null,
+   false
+  ],
+  "mime_type": [
+   "VARCHAR(100)",
+   false,
+   null,
+   false
+  ],
+  "byte_size": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "uploaded_by": [
+   "BIGINT",
+   true,
+   "user_account",
+   false
+  ],
+  "uploaded_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ]
+ },
+ "business_event": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "event_key": [
+   "VARCHAR(120)",
+   false,
+   null,
+   true
+  ],
+  "object_type": [
+   "VARCHAR(40)",
+   false,
+   null,
+   false
+  ],
+  "object_id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "event_type": [
+   "VARCHAR(50)",
+   false,
+   null,
+   false
+  ],
+  "actor_id": [
+   "BIGINT",
+   true,
+   "user_account",
+   false
+  ],
+  "occurred_at": [
+   "TIMESTAMPTZ",
+   false,
+   null,
+   false
+  ],
+  "payload": [
+   "JSONB",
+   false,
+   null,
+   false
+  ],
+  "processed_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "next_attempt_at": [
+   "TIMESTAMPTZ",
+   true,
+   null,
+   false
+  ],
+  "attempts": [
+   "INTEGER",
+   false,
+   null,
+   false
+  ]
+ },
+ "status_change_log": {
+  "id": [
+   "BIGINT",
+   false,
+   null,
+   false
+  ],
+  "event_id": [
+   "BIGINT",
+   false,
+   "business_event",
+   true
+  ],
+  "old_status": [
+   "VARCHAR(32)",
+   true,
+   null,
+   false
+  ],
+  "new_status": [
+   "VARCHAR(32)",
+   false,
+   null,
+   false
+  ],
+  "reason": [
+   "TEXT",
+   true,
+   null,
+   false
+  ]
+ }
+}

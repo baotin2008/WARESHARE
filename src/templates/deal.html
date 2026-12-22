@@ -1,0 +1,67 @@
+{% extends "shell.html" %}{% load ws %}{% block desk %}
+<div class="spread"><div class="eyebrow">Booking #{{ b.pk }}</div><a href="">Cập nhật trạng thái ↻</a></div>
+<h1>{{ b.listing.warehouse.name }} · {{ b.listing.zone_code }}</h1>
+<article><div class="spread"><strong>{{ b.start_date|date:"d/m/Y" }} → {{ b.end_date|date:"d/m/Y" }} · {{ b.area_m2 }} m²</strong><span class="badge">{{ b.status|label }}</span></div>
+{% for l in lines %}<p>{{ l.cargo_group.code }} · {{ l.description }} · {{ l.quantity }} {{ l.unit }} · {{ l.weight_kg }} kg · {{ l.packaging }}</p>{% endfor %}
+{% if b.confirmed_at and trade %}<p>Đối tác · {{ contact.legal_name }} · {{ contact.contact_email }} {{ contact.contact_phone|default:'' }}</p>{% endif %}
+<ol class="timeline">{% for log in timeline %}<li><strong>{{ log.new_status|label }}</strong><small>{{ log.event.occurred_at|date:"H:i d/m" }} {{ log.reason|default:'' }}</small></li>{% endfor %}</ol>
+{% if b.status == "REQUESTED" and trade %}<p>Hạn phản hồi {{ b.response_deadline }}</p><form method="post" class="actions" data-confirm="Xác nhận quyết định đặt chỗ?">{% csrf_token %}
+{% if host %}<button name="cmd" value="ACCEPTED">Chấp nhận và giữ chỗ</button><label>Lý do nếu từ chối<input name="note"></label><button class="secondary" name="cmd" value="REJECTED">Từ chối</button>
+{% else %}<button name="cmd" value="WITHDRAWN">Rút yêu cầu</button>{% endif %}</form>
+{% elif b.status == "ACCEPTED" %}<p>Giữ chỗ đến {{ b.hold_deadline }}. Cần hai chữ ký, tiền cọc và kỳ đầu trước thời điểm này.</p>
+{% elif b.status == "CHECKED_OUT" %}<p>Hạn khiếu nại {{ b.claim_deadline }}. Hệ thống kiểm tra các nghĩa vụ sau hạn.</p>{% endif %}</article>
+{% if trade %}
+{% for doc in docs %}<article><h2>{% if doc.amendment_id %}Phụ lục #{{ doc.amendment_id }} · {{ doc.amendment.status|label }}{% else %}Hợp đồng · {{ doc.contract.status|label }}{% endif %}</h2>
+<p>{{ b.accepted_daily_rate|vnd }}/m²/ngày · Cọc {{ b.accepted_deposit|vnd }} · Mẫu v{{ doc.template.version_no }}</p>
+{% if doc.draft_file_id %}<a href="/files/{{ doc.draft_file_id }}/">Xem dự thảo PDF</a>{% else %}Đang tạo PDF. Cập nhật trạng thái sau ít giây.{% endif %}
+{% for sig in doc.sigs %}<p>{{ sig.party|label }} đã ký · {{ sig.occurred_at }}</p>{% endfor %}
+{% if doc.signed_file_id %}<a class="cta" href="/files/{{ doc.signed_file_id }}/">Tải bản đã ký</a>{% elif doc.ready and perms.sign %}<form method="post" data-confirm="Bạn đã đọc tài liệu và đồng ý ký mô phỏng?">{% csrf_token %}<input type="hidden" name="pk" value="{{ doc.pk }}"><button name="cmd" value="sign">Ký mô phỏng</button></form>{% endif %}</article>{% endfor %}
+{% if docs %}<article><details><summary>Chứng nhận bảo hiểm tự khai</summary><p>Thông tin tham khảo do hai bên cung cấp. WARESHARE không xác minh hoặc phát hành bảo hiểm.</p>
+{% for x in refs %}<p>{{ x.certificate_no }} · {{ x.insured_value|vnd }} · {{ x.valid_from }} – {{ x.valid_to }} {% if x.file_id %}<a href="/files/{{ x.file_id }}/">Tải tệp</a>{% endif %}</p>{% endfor %}
+{% if b.status == 'ACCEPTED' or b.status == 'CONFIRMED' or b.status == 'IN_STORAGE' %}<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ insurance.as_div }}<button name="cmd" value="insurance">Lưu tham chiếu</button></form>{% endif %}</details></article>{% endif %}
+{% if items %}<article><h2>Lịch thanh toán và sao kê</h2><p>SIMULATION · Giao dịch không sử dụng tiền thật.</p>
+{% for item in items %}<div class="strip"><div class="spread"><b>{{ item.kind|label }} {% if item.period_start %}kỳ {{ item.sequence_no }}{% endif %} · {{ item.amount|vnd }}</b><span class="badge">{{ item.status|label }}</span></div>
+{% if item.period_start %}{{ item.period_start }} đến trước {{ item.period_end }} · {% endif %}Hạn {{ item.due_at }}
+{% if not host and item.status == "DUE" or not host and item.status == "OVERDUE" %}
+{% if docs.0.signed_file_id %}<form method="post" data-confirm="Xác nhận thanh toán mô phỏng khoản này?">{% csrf_token %}<input type="hidden" name="pk" value="{{ item.pk }}"><button name="cmd" value="collect">Thanh toán mô phỏng</button></form>{% endif %}{% endif %}
+{% if host and item.late %}<p>Khoản thuê đã quá ngưỡng. Host có quyền yêu cầu chấm dứt theo hợp đồng.</p>{% endif %}<details><summary>Chi tiết khoản tiền</summary>{% for op in item.ops %}<p>#{{ op.pk }} · {{ op.kind|label }} · {{ op.amount|vnd }} · {{ op.status|label }}</p>{% for a in op.attempts %}<small>Lần {{ a.attempt_no }} · {{ a.psp_ref|default:"Chờ mã PSP" }} · {{ a.status|label }}</small>{% endfor %}{% endfor %}
+{% if host %}{% for rev in item.commissions %}<p>Phí {{ rev.fee|vnd }} · Host {{ rev.host_net|vnd }} · {{ rev.commission.status|label }}</p>{% endfor %}{% endif %}</details></div>{% endfor %}</article>{% endif %}
+{% endif %}
+{% if pending and not host %}<article><h2>Đề nghị lịch {{ kind|label|lower }}</h2><p>Giờ Việt Nam. Nếu trả trước hạn cần chấm dứt theo thỏa thuận.</p>
+<form method="post">{% csrf_token %}<input name="kind" type="hidden" value="{{ kind }}"><div class="grid"><label>Bắt đầu<input name="start" type="datetime-local" required></label><label>Kết thúc<input name="end" type="datetime-local" required></label></div><button name="cmd" value="propose">Gửi lịch</button></form></article>{% endif %}
+{% for s in sessions %}<article><h2>{{ s.kind|label }} · {{ s.status|label }}</h2>
+<p>{{ s.proposed_start }} → {{ s.proposed_end }}</p>
+{% if s.status == "ISSUED" or s.status == "EXPIRED" or not s.schedule_confirmed_at and host %}
+<form method="post">{% csrf_token %}<input type="hidden" name="pk" value="{{ s.pk }}"><button name="cmd" value="issue">{% if not s.schedule_confirmed_at %}Chấp nhận lịch và cấp QR{% else %}Cấp lại QR, thu hồi mã cũ{% endif %}</button></form>{% endif %}
+{% if s.status == "ISSUED" and host %}<form method="post">{% csrf_token %}<input type="hidden" name="pk" value="{{ s.pk }}"><label>Mã phiên dùng một lần<input name="token" autocomplete="off" required></label><label>Thiết bị<input name="device" maxlength="100" required></label><button name="cmd" value="open">Mở phiên</button></form>{% endif %}
+{% if s.status == "OPENED" and not host and not s.renter_present_at %}<form method="post">{% csrf_token %}<input type="hidden" name="pk" value="{{ s.pk }}"><button name="cmd" value="present">Tôi có mặt tại kho</button></form>{% endif %}
+{% if s.rev %}<div class="strip"><h3>Biên bản v{{ s.rev.revision_no }}</h3><p>{{ s.rev.checklist.packaging }} · {{ s.rev.notes }}</p>
+{% for row in s.rows %}<p>{{ row.cargo_line.description }} · {{ row.quantity }} {{ row.cargo_line.unit }} · {{ row.weight_kg }} kg{% if s.kind == "CHECK_OUT" %} · Chênh lệch so với nhận kho {{ row.delta }} {{ row.cargo_line.unit }}, {{ row.kg_delta }} kg{% endif %}</p>{% endfor %}
+{% for e in s.evidence %}<a href="/files/{{ e.file_id }}/">Ảnh {{ forloop.counter }} ↗</a> {% endfor %}
+{% for v in s.votes %}<p>{{ v.party }} · {{ v.decision|label }} · {{ v.reservation_note }}</p>{% endfor %}</div>{% endif %}
+{% if s.status == "PENDING_CONFIRMATION" and s.can_vote %}<form method="post" data-confirm="Xác nhận đúng phiên bản hiện tại?">{% csrf_token %}<input type="hidden" name="pk" value="{{ s.rev.pk }}">
+<label>Quyết định<select name="decision"><option value="ACCEPT">Đồng ý bàn giao</option><option value="RESERVE">Đồng ý kèm bảo lưu</option><option value="REJECT">Bất đồng</option></select></label><label>Giải thích bảo lưu hoặc bất đồng<input name="note"></label>
+<label>Nhập lại mật khẩu<input name="password" type="password" required></label><button name="cmd" value="confirm">Xác nhận biên bản</button></form>{% endif %}
+{% if s.renter_present_at and not s.completed_at and s.status != 'REJECTED_BY_HOST' and s.status != 'ESCALATED' %}
+<details><summary>Ghi biên bản mới · cần xác nhận lại</summary><form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="pk" value="{{ s.pk }}">
+{% for l in lines %}<h3>{{ l.description }}</h3><div class="grid"><label>Số lượng ({{ l.unit }})<input name="qty{{ l.pk }}" type="number" min="0" step="0.001" required></label><label>Khối lượng (kg)<input name="kg{{ l.pk }}" type="number" min="0" step="0.001" required></label></div>{% endfor %}
+<label>Tình trạng bao bì<input name="packaging" required></label><label>Ghi chú<input name="note"></label>
+<label>Ít nhất {{ b.parameter_version.photo_min }} ảnh khác nhau, tối đa 5 MB/ảnh<input type="file" name="photos" accept="image/png,image/jpeg" multiple required></label>
+{% if s.kind == "CHECK_OUT" %}<label><input name="returned" type="checkbox" required> Đã đối chiếu biên bản nhận kho và trả toàn bộ.</label>{% endif %}<button name="cmd" value="record">Gửi biên bản</button></form></details>{% endif %}
+{% if s.status == "DISCREPANCY" and trade %}<form method="post" data-confirm="Chuyển bất đồng bàn giao sang hỗ trợ và mở tranh chấp?">{% csrf_token %}<input type="hidden" name="pk" value="{{ s.pk }}"><label>Nội dung cần hỗ trợ<input name="note" required></label><button name="cmd" value="escalate_handover">Chuyển hỗ trợ</button></form>{% endif %}
+{% if s.status == "DISCREPANCY" and s.kind == "CHECK_IN" and host and trade %}<form method="post" data-confirm="Từ chối nhận và mở tranh chấp?">{% csrf_token %}<input type="hidden" name="pk" value="{{ s.pk }}"><label>Lý do<input name="note" required></label><button name="cmd" value="refuse">Từ chối nhận hàng</button></form>{% endif %}
+</article>{% endfor %}
+{% if trade %}
+{% if b.status == "CONFIRMED" or b.status == "IN_STORAGE" %}
+<article><details><summary>Gia hạn thời gian thuê</summary><form method="post">{% csrf_token %}<label>Ngày kết thúc mới<input type="date" name="end" required></label><button name="cmd" value="extend">Đề nghị gia hạn</button></form></details>
+{% for a in amendments %}<p>Đến {{ a.proposed_end }} · {{ a.status|label }} {{ a.hold_deadline|default:'' }}</p>{% if a.requested_by != user and a.status == "DRAFT" %}<form class="actions" method="post">{% csrf_token %}<input type="hidden" name="cmd" value="respond"><input type="hidden" name="pk" value="{{ a.pk }}"><button name="agree" value="yes">Đồng ý gia hạn</button><button class="secondary" name="agree" value="no">Từ chối</button></form>{% endif %}{% endfor %}</article>{% endif %}
+{% if b.status == "ACCEPTED" or b.status == "CONFIRMED" and today < b.start_date %}<article><details><summary>Hủy đặt chỗ</summary><p>Áp dụng điều khoản hủy đã chốt của giao dịch này.</p><form method="post" data-confirm="Xác nhận hủy và xử lý hoàn tiền theo hợp đồng?">{% csrf_token %}<label>Lý do<input name="note" required></label><button class="danger" name="cmd" value="cancel">Hủy đặt chỗ</button></form></details></article>
+{% elif b.status == "IN_STORAGE" or b.status == "CONFIRMED" %}<article><details><summary>Thỏa thuận hủy hoặc chấm dứt sớm</summary><form method="post" data-confirm="Gửi đề nghị đến đối tác?">{% csrf_token %}<label>Căn cứ<input name="note" required></label><button name="cmd" value="change">Đề nghị thỏa thuận</button></form>
+{% for x in proposals %}<p>{{ x.reason }} · {{ x.status|label }}</p>{% if x.requested_by != user and x.status == "REQUESTED" %}<form method="post" data-confirm="Xác nhận phản hồi?">{% csrf_token %}<input name="pk" type="hidden" value="{{ x.pk }}"><input name="cmd" type="hidden" value="consent"><button name="agree" value="yes">Đồng ý</button><button name="agree" value="no">Từ chối</button></form>{% endif %}{% endfor %}</details></article>{% endif %}
+{% if b.confirmed_at %}<article><h2>Sự cố và tranh chấp</h2>
+{% for i in incidents %}<p>Sự cố #{{ i.pk }} · {{ i.description }} · {{ i.status|label }} {{ i.resolution_note|default:"" }}</p>{% endfor %}{% for d in open_cases %}<p><a href="/case/{{ d.pk }}/">#{{ d.pk }} · {{ d.reason }} →</a></p>{% endfor %}
+<details><summary>Báo sự cố{% if window %} hoặc mở tranh chấp{% endif %}</summary>
+<form method="post" enctype="multipart/form-data" data-confirm="Ghi nhận yêu cầu hỗ trợ?">{% csrf_token %}<label>Mô tả<input name="note" required></label><label>Bằng chứng<input type="file" name="file"></label>
+{% if window %}<label>Sự cố liên quan<select name="source"><option value="">Không liên kết</option>{% for i in incidents %}{% if not i.outside_claim %}<option value="{{ i.pk }}">#{{ i.pk }} {{ i.description }}</option>{% endif %}{% endfor %}</select></label><label>Giá trị khiếu nại (VND)<input name="amount" type="number" min="0" value="0"></label><label>Kỳ thuê liên quan<select name="item"><option value="">Chỉ cọc</option>{% for i in items %}{% if i.kind == "RENT" %}<option value="{{ i.pk }}">Kỳ {{ i.sequence_no }}</option>{% endif %}{% endfor %}</select></label>{% endif %}
+<button name="cmd" value="incident">Ghi sự cố</button>{% if window %} <button class="secondary" name="cmd" value="case">Mở tranh chấp</button>{% endif %}</form></details></article>{% endif %}
+{% if b.status == "COMPLETED" %}<article><h2>Đánh giá đối tác</h2><form method="post">{% csrf_token %}<label>Điểm 1–5<input name="score" type="number" min="1" max="5" required></label><label>Nhận xét<input name="note" required></label><button name="cmd" value="review">Gửi đánh giá</button></form></article>{% endif %}{% endif %}{% endblock %}

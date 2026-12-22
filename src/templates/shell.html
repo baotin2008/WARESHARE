@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}<div class="shell workspace"><aside>
+<div class="eyebrow">{% if platform %}Quản trị nền tảng{% else %}Doanh nghiệp{% endif %}</div>
+<h3>{{ org.legal_name|default:user.full_name }}</h3>
+{% if memberships|length > 1 %}<form method="post" action="/workspace/action/">{% csrf_token %}<label>Chọn tổ chức<select name="pk">{% for m in memberships %}<option value="{{ m.organization_id }}">{{ m.organization.legal_name }}</option>{% endfor %}</select></label><button name="cmd" value="switch">Chuyển</button></form>{% endif %}
+<button class="mobile secondary" data-bs-toggle="collapse" data-bs-target="#side">Danh mục công việc ▾</button>
+<div id="side" class="collapse">
+<a href="/workspace/">Tổng quan</a>
+{% if can_rent %}<a href="/search/">Tìm kho</a>{% endif %}
+{% if can_host %}<a href="/workspace/?tab=spaces">Kho và tin đăng</a>{% endif %}
+{% if perms.manage %}<a href="/workspace/?tab=org">Hồ sơ tổ chức</a>{% endif %}
+{% if perms.verify %}<a href="/workspace/?tab=verify">Xét duyệt</a><a href="/workspace/?tab=config">Cấu hình</a><a href="/workspace/?tab=logs">Nhật ký trạng thái</a>{% endif %}
+{% if perms.support %}<a href="/workspace/?tab=cases">Hỗ trợ và tranh chấp</a>{% endif %}
+{% if perms.finance %}<a href="/workspace/?tab=money">Đối soát</a>{% endif %}
+<a href="/workspace/?tab=notices">Thông báo ({{ unread }})</a>
+</div></aside><div class="desk">{% block desk %}{% endblock %}</div></div>{% endblock %}

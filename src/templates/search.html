@@ -1,0 +1,20 @@
+{% extends 'shell.html' %}{% load ws %}{% block desk %}
+<h1>Tìm không gian kho</h1>
+{% if matched %}<p>{{ results.paginator.count }} kho phù hợp · {{ q.area }} m² · {{ q.start }} → {{ q.end }}</p>
+{% for r in results %}<article class="result"><div class="score"><b>{{ r.score|floatformat:1 }}</b> / 100</div><h2>{{ r.listing.warehouse.name }}</h2>
+<p>{{ r.listing.warehouse.region_code }} · Khu {{ r.listing.zone_code }} · Còn tối thiểu {{ r.free }} m²{% if r.distance != None %} · {{ r.distance|floatformat:1 }} km{% endif %}</p>
+<h3>{{ r.price|vnd }} / kỳ thuê</h3><p>{{ r.listing.daily_rate|vnd }}/m²/ngày{% if r.warning %} · Vượt ngân sách{% endif %}</p>
+<details><summary>Đạt C0 và H1–H9 · Xem điểm thành phần</summary><p>Thang 0–1 · Giá {{ r.scores.price|floatformat:2 }} · Khoảng cách {{ r.scores.distance|floatformat:2 }} · Diện tích {{ r.fit|floatformat:2 }} · Dịch vụ {{ r.service|floatformat:2 }} · Uy tín {{ r.reputation|floatformat:2 }} · {{ r.review_count }} đánh giá{% if r.neutral %} (chưa đủ, dùng điểm trung lập){% endif %}</p></details>
+<a class="cta" href="/spaces/{{ r.listing.pk }}/{{ key }}/">Chi tiết và gửi yêu cầu →</a></article>
+{% empty %}<article>Chưa có kho phù hợp. Thử thay đổi bán kính, ngày hoặc diện tích thuê.</article>{% endfor %}
+{% if results.has_other_pages %}<div class="actions">{% if results.has_previous %}<a href="?page={{ results.previous_page_number }}&amp;key={{ key }}">← Trước</a>{% endif %} Trang {{ results.number }} / {{ results.paginator.num_pages }} {% if results.has_next %}<a href="?page={{ results.next_page_number }}&amp;key={{ key }}">Tiếp →</a>{% endif %}</div>{% endif %}
+{% if errors %}<p>Kho bị loại theo điều kiện · {% for k,n in errors.items %}{{ k }} ({{ n }}) {% endfor %}</p>{% endif %}{% endif %}
+<article><details {% if not matched %}open{% endif %}><summary>Điều kiện thuê và khai báo hàng</summary>
+<form method="post">{% csrf_token %}<div class="grid">{{ form.as_div }}</div>
+<p>Nhập khu vực hoặc tọa độ và bán kính. Nếu chọn cả hai, kho phải đáp ứng cả hai điều kiện.</p>
+<h3>Hàng hóa</h3><p>Không nhận hàng nguy hiểm, hàng cấm, hạn chế kinh doanh, hàng cần giấy phép bảo quản chuyên biệt hoặc động vật sống.</p>
+{{ lines.management_form }}{{ lines.non_form_errors }}
+<div id="cargo">{% for line in lines %}<fieldset class="grid">{{ line.as_div }}</fieldset>{% endfor %}</div>
+<template id="empty"><fieldset class="grid">{{ lines.empty_form.as_div }}</fieldset></template>
+<div class="actions"><button type="button" id="add" class="secondary">+ Thêm dòng hàng</button><button>Tìm kho phù hợp</button></div></form></details></article>
+{% endblock %}

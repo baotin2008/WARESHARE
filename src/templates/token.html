@@ -1,0 +1,1 @@
+{% extends 'shell.html' %}{% block desk %}<article><h1>Mã phiên dùng một lần</h1><p>Chỉ chia sẻ với bên bàn giao tại kho. Không tải lại trang này.</p><img src="data:image/png;base64,{{ image }}" width="240" alt="Mã QR phiên bàn giao"><p><code>{{ code }}</code></p><a class="cta" href="/booking/{{ b.pk }}/">Về phiên bàn giao</a></article>{% endblock %}

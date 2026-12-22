@@ -1,0 +1,8 @@
+# Optional Cloud build only. The certificate bundle never enters the image.
+services:
+  web:
+    build:
+      secrets: [build_ca]
+secrets:
+  build_ca:
+    file: ${SSL_CERT_FILE:?Provide the trusted CA bundle path}

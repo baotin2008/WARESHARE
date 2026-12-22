@@ -1,0 +1,13 @@
+**
+!requirements.txt
+!src/
+!src/**
+!tests/
+!tests/**
+**/__pycache__/
+**/*.py[cod]
+**/.env*
+**/*.key
+**/*.pem
+**/private_media/
+**/media/

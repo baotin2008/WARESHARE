@@ -1,0 +1,11 @@
+﻿group_a,group_b,compatible
+G1,G1,true
+G1,G2,true
+G1,G3,true
+G1,G4,true
+G2,G2,true
+G2,G3,true
+G2,G4,false
+G3,G3,true
+G3,G4,false
+G4,G4,true

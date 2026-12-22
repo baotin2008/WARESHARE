@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block content %}
+<section class="hero"><div class="shell hero-copy">
+<div class="eyebrow">Nền tảng chia sẻ không gian kho</div>
+<h1>Không gian kho trống hôm nay —<br><em>Cơ hội kinh doanh ngày mai.</em></h1>
+<p>Kết nối doanh nghiệp có kho trống với đối tác cần thuê ngắn hạn. Chọn diện tích, thời gian và điều kiện bảo quản phù hợp.</p>
+</div>
+<form class="shell quick" action="/search/">
+<label><span><svg><use href="#pin"/></svg>Địa điểm</span><select name="region"><option value="">Chọn tỉnh, thành phố</option>{% for region in regions %}<option>{{ region }}</option>{% endfor %}</select></label>
+<label><span><svg><use href="#area"/></svg>Diện tích cần thuê</span><input type="number" name="area" step="0.01" min="0.01" placeholder="Ví dụ: 100 m²"></label>
+<label><span><svg><use href="#calendar"/></svg>Ngày bắt đầu</span><input type="date" name="start" min="{{ today|date:'Y-m-d' }}"></label>
+<label><span><svg><use href="#box"/></svg>Loại hàng hóa</span><select name="group"><option value="">Chọn nhóm hàng</option>{% for g in groups %}<option value="{{ g.code }}">{{ g.name }}</option>{% endfor %}</select></label>
+<button><svg><use href="#search"/></svg>Tìm kho ngay</button>
+</form></section>
+<section class="value"><div class="shell"><div class="eyebrow">Giá trị khác biệt</div><h2>Tối ưu không gian. Tăng trưởng bền vững.</h2>
+<div class="cards"><article><svg><use href="#area"/></svg><h3>Tận dụng kho trống</h3><p>Giới thiệu từng vùng kho còn trống và chủ động quyết định yêu cầu thuê.</p></article>
+<article><svg><use href="#chart"/></svg><h3>Chủ động chi phí</h3><p>So sánh giá theo m² mỗi ngày và xem lịch thanh toán trước khi ký.</p></article>
+<article><svg><use href="#clock"/></svg><h3>Thuê theo nhu cầu</h3><p>Kiểm tra diện tích khả dụng trong suốt kỳ thuê, kể cả những đợt cao điểm.</p></article></div></div></section>
+<section class="shell section" id="how"><div class="eyebrow">Cách hoạt động</div><h2>Từ tìm kho đến trả kho</h2>
+<div class="cards"><div><h3>01 · Xác minh doanh nghiệp</h3><p>Tạo hồ sơ và đăng ký vai trò Host, Renter hoặc cả hai.</p></div><div><h3>02 · Đặt không gian kho</h3><p>Gửi nhu cầu, chờ Host chấp nhận rồi ký và thanh toán mô phỏng trước hạn.</p></div><div><h3>03 · Xác nhận bàn giao</h3><p>Đối chiếu hàng, lưu ảnh và xác nhận cùng biên bản khi nhận và trả kho.</p></div></div>
+<a class="cta" href="{% if user.is_authenticated %}/workspace/{% else %}/register/{% endif %}">Bắt đầu với WareShare →</a></section>
+{% endblock %}

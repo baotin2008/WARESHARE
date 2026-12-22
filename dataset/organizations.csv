@@ -1,0 +1,4 @@
+﻿enterprise_code,legal_name,address,organization_role,verification_status
+DEMO-HOST,SIMULATION · Host,TP. Hồ Chí Minh,HOST,VERIFIED
+DEMO-RENTER,SIMULATION · Renter,TP. Hồ Chí Minh,RENTER,VERIFIED
+DEMO-OTHER,SIMULATION · Other,TP. Hồ Chí Minh,RENTER,VERIFIED

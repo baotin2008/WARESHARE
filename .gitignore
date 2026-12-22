@@ -1,0 +1,45 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+/secrets/
+
+# Local runtimes and test artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Local data, private files and backups
+*.sqlite3
+*.sqlite3-*
+*.db
+*.dump
+/pgdata/
+/media/
+/uploads/
+/backups/
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Django and local exports
+private_media/
+staticfiles/
+*.tar
+*.tar.gz
+*.zip
+
+# Original visual-only handoff contains prototype credentials. Keep it local.
+docs/wareshare_specs/figma_reference/

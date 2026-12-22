@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<div class="section shell narrow"><article><div class="eyebrow">Hồ sơ tổ chức</div><h1>Đăng ký doanh nghiệp</h1><p>Quyền giao dịch được cấp sau khi hồ sơ được xác minh.</p><form method="post">{% csrf_token %}{{ form.as_div }}<button>Tạo tài khoản</button></form></article></div>{% endblock %}

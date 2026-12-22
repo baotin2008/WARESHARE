@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}<div class="auth"><article>
+<div class="eyebrow">WareShare · SIMULATION</div><h1>Đăng nhập</h1>
+<p>Dùng tài khoản doanh nghiệp hoặc nhân sự nền tảng.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}"><button>Đăng nhập</button></form>
+<p class="mt-4">Chưa có tài khoản? <a href="/register/">Đăng ký doanh nghiệp</a></p>
+</article></div>{% endblock %}

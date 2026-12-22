@@ -1,0 +1,1 @@
+{% extends 'shell.html' %}{% block desk %}<article><h1>{% if editing %}Cập nhật và gửi duyệt lại{% elif wid %}Tạo tin đăng{% else %}Thêm kho{% endif %}</h1><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_div }}<button>Lưu và tiếp tục</button></form></article>{% endblock %}
