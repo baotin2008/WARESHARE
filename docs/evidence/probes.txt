@@ -1,0 +1,14 @@
+PASS NFR-006 ten identical callbacks for hold, release, refund and compensation
+PASS signature and payment no-response retries share the original key
+PASS FR-035 wrong session and exact expiry within an open time slot
+PASS FR-012/019 self-rental denied for a dual-role organization
+PASS NFR-013 escaped markup and rejected fake PDF
+PASS NFR-010 seven identities, 42 object reads, 23 denied writes
+organization 3 consistent status logs
+space_listing 3 consistent status logs
+booking 18 consistent status logs
+contract 18 consistent status logs
+payment_schedule_item 17 consistent status logs
+handover_session 19 consistent status logs
+dispute_case 5 consistent status logs
+PASS FR-074 seven object types, admin filter, runtime has no UPDATE/DELETE on history

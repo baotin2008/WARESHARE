@@ -1,0 +1,7 @@
+home unlabelled fields 0 solid color pairs 11 min ratio 5.17
+register unlabelled fields 0 solid color pairs 8 min ratio 5.17
+login unlabelled fields 0 solid color pairs 9 min ratio 5.17
+workspace unlabelled fields 0 solid color pairs 12 min ratio 5.17
+search unlabelled fields 0 solid color pairs 11 min ratio 5.17
+booking unlabelled fields 0 solid color pairs 14 min ratio 5.17
+PASS Tab, focus, Enter login. Gradient and image backgrounds excluded from numeric contrast.

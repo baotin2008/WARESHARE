@@ -1,0 +1,12 @@
+Found 2 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+NFR-001 Django LiveServer HTTP, 20 users x 5, p95 1.867s, max 1.912s, PASS
+NFR-002 Django LiveServer HTTP, 20 users x 5, p95 0.290s, max 0.306s, PASS
+..NFR-003 loopback HTTP, 20 x 5 MB PNG, p95 0.109s, 5,000,001 bytes rejected
+
+----------------------------------------------------------------------
+Ran 2 tests in 18.145s
+
+OK
+Destroying test database for alias 'default'...

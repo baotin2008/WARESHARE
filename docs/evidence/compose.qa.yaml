@@ -1,0 +1,19 @@
+networks:
+  default:
+    internal: true
+services:
+  db:
+    volumes: !override
+      - type: tmpfs
+        target: /var/lib/postgresql/data
+        tmpfs:
+          size: 268435456
+          mode: 0700
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/10-dev-role.sql:ro
+  web:
+    volumes: !override
+      - type: tmpfs
+        target: /private_media
+        tmpfs:
+          size: 134217728
+          mode: 01777

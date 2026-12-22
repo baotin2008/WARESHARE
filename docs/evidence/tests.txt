@@ -1,0 +1,83 @@
+Found 49 test(s).
+Creating test database for alias 'default' ('test_wareshare')...
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: auth, contenttypes, identity, market, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying identity.0001_initial... OK
+  Applying market.0001_initial... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_dispute_reminder (tests.test_acceptance.Acceptance.test_dispute_reminder) ... ok
+test_equal_ranking (tests.test_acceptance.Acceptance.test_equal_ranking) ... ok
+test_files (tests.test_acceptance.Acceptance.test_files) ... ok
+test_guard (tests.test_acceptance.Acceptance.test_guard) ... ok
+test_it07_cancel_pending (tests.test_acceptance.Acceptance.test_it07_cancel_pending) ... ok
+test_it08_reopen (tests.test_acceptance.Acceptance.test_it08_reopen) ... ok
+test_it12_external (tests.test_acceptance.Acceptance.test_it12_external) ... ok
+test_late_period (tests.test_acceptance.Acceptance.test_late_period) ... ok
+test_listing (tests.test_acceptance.Acceptance.test_listing) ... ok
+test_overdue_conflict (tests.test_acceptance.Acceptance.test_overdue_conflict) ... ok
+test_payout (tests.test_acceptance.Acceptance.test_payout) ... ok
+test_request (tests.test_acceptance.Acceptance.test_request) ... ok
+test_reviews (tests.test_acceptance.Acceptance.test_reviews) ... ok
+test_termination (tests.test_acceptance.Acceptance.test_termination) ... ok
+test_versions (tests.test_acceptance.Acceptance.test_versions) ... ok
+test_withdrawal (tests.test_acceptance.Acceptance.test_withdrawal) ... ok
+test_it01 (tests.test_booking.BookingChecks.test_it01) ... ok
+test_it02 (tests.test_booking.BookingChecks.test_it02) ... ok
+test_it03 (tests.test_booking.BookingChecks.test_it03) ... ok
+test_it06_and_09 (tests.test_booking.BookingChecks.test_it06_and_09) ... ok
+test_it07 (tests.test_booking.BookingChecks.test_it07) ... ok
+test_it10 (tests.test_booking.BookingChecks.test_it10) ... ok
+test_registration (tests.test_booking.CatalogChecks.test_registration) ... ok
+test_access (tests.test_foundation.Foundation.test_access) ... ok
+test_constraints (tests.test_foundation.Foundation.test_constraints) ... ok
+test_schema (tests.test_foundation.Foundation.test_schema) ... ok
+test_it05_08 (tests.test_settlement.Operations.test_it05_08) ... ok
+test_it09 (tests.test_settlement.Operations.test_it09) ... ok
+test_it10 (tests.test_settlement.Operations.test_it10) ... ok
+test_it11 (tests.test_settlement.Operations.test_it11) ... ok
+test_it12 (tests.test_settlement.Operations.test_it12) ... ok
+test_it13 (tests.test_settlement.Operations.test_it13) ... ok
+test_config (tests.test_support.SupportTests.test_config) ... ok
+test_gateway_receipts (tests.test_support.SupportTests.test_gateway_receipts) ... ok
+test_it14 (tests.test_support.SupportTests.test_it14) ... ok
+test_it15 (tests.test_support.SupportTests.test_it15) ... ok
+test_it16 (tests.test_support.SupportTests.test_it16) ... ok
+test_staff_gateway (tests.test_support.SupportTests.test_staff_gateway) ... ok
+test_http_journey (tests.test_ui.BrowserJourney.test_http_journey) ... ok
+test_it01_registration (tests.test_ui.BrowserJourney.test_it01_registration) ... ok
+test_sessions (tests.test_ui.BrowserJourney.test_sessions) ... ok
+test_it04 (tests.test_booking.Race.test_it04) ... ok
+test_bootstrap_is_local (tests.test_environment.EnvironmentTests.test_bootstrap_is_local) ... ok
+test_private_files (tests.test_environment.EnvironmentTests.test_private_files) ... ok
+test_unavailable (tests.test_environment.EnvironmentTests.test_unavailable) ... ok
+test_commit_and_rollback (tests.test_environment.PostgreSQLTests.test_commit_and_rollback) ... ok
+test_health (tests.test_environment.PostgreSQLTests.test_health) ... ok
+test_row_lock (tests.test_environment.PostgreSQLTests.test_row_lock) ... ok
+test_it14_process_restart (tests.test_recovery.Restart.test_it14_process_restart) ... IT-14 / NFR-004 20 deadlines + restart + outbox 2.799s
+ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 62.588s
+
+OK
+Destroying test database for alias 'default' ('test_wareshare')...

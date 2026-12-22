@@ -1,0 +1,10 @@
+Requested 360 /booking/1/
+Confirmed 360
+PASS 360 checkin
+PASS 360 checkout
+PASS Checked-out 360
+Requested 1280 /booking/2/
+Confirmed 1280
+PASS 1280 checkin
+PASS 1280 checkout
+PASS Checked-out 1280
